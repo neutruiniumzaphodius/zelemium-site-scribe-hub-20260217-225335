@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scribe Hub – Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  --primary:#008080;
+  --secondary:#FFD700;
+  --accent:#F5F5DC;
+  --bg:#FFFFFF;
+  --text:#333333;
+  --error:#D32F2F;
+  --success:#388E3C;
+  --shadow-1:0 1px 3px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.24);
+  --shadow-2:0 4px 6px rgba(0,0,0,0.10),0 2px 4px rgba(0,0,0,0.08);
+  --radius-btn:8px;
+  --radius-card:8px;
+  --radius-modal:12px;
+  --transition:250ms cubic-bezier(0.4,0,0.2,1);
+  --heading-font:"Montserrat",Helvetica,Arial,sans-serif;
+  --body-font:"Open Sans",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--body-font);}
+body{font-size:1rem;line-height:1.5;}
+a{color:var(--primary);text-decoration:none;transition:color var(--transition);}
+a:hover,a:focus-visible{color:var(--secondary);}
+img{max-width:100%;display:block;}
+button{font-family:var(--heading-font);}
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top:auto;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+}
+.skip-link:focus-visible{
+  position:static;
+  width:auto;
+  height:auto;
+  left:auto;
+  top:auto;
+  padding:8px 16px;
+  background:#fff;
+  border:2px solid var(--primary);
+  z-index:1000;
+}
+header{
+  background:#fff;
+  box-shadow:var(--shadow-1);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.container{max-width:1280px;margin:auto;padding:0 24px;}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:64px;
+}
+nav .logo{font-size:1.5rem;font-weight:600;color:var(--primary);font-family:var(--heading-font);}
+nav ul{list-style:none;display:none;}
+nav ul li{margin:0;}
+nav ul li a{
+  display:block;
+  padding:12px 16px;
+  font-weight:600;
+}
+nav ul li a.active{color:var(--secondary);}
+nav button.hamburger{
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:8px;
+}
+nav button.hamburger:focus-visible{outline:3px solid var(--primary);outline-offset:2px;}
+nav .mobile-panel{
+  position:fixed;
+  inset:0;
+  background:#fff;
+  transform:translateX(-100%);
+  transition:transform var(--transition);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+}
+nav .mobile-panel.open{transform:translateX(0);}
+nav .mobile-panel button.close{
+  align-self:flex-end;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:8px;
+}
+nav .mobile-panel ul{margin-top:32px;}
+nav .mobile-panel ul li a{
+  font-size:1.25rem;
+  padding:12px 0;
+}
+main{padding:48px 0;}
+.hero{
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+}
+@media (min-width:640px){
+  .hero{flex-direction:row;align-items:center;}
+}
+.hero-img{
+  flex:1;
+  border-radius:var(--radius-card);
+  overflow:hidden;
+  box-shadow:var(--shadow-1);
+}
+.hero-img img{width:100%;height:auto;display:block;}
+.hero-form{
+  flex:1;
+  max-width:480px;
+}
+.card{
+  background:#fff;
+  border-radius:var(--radius-card);
+  box-shadow:var(--shadow-1);
+  padding:32px;
+  transition:box-shadow var(--transition),transform var(--transition);
+}
+.card:hover,.card:focus-visible{box-shadow:var(--shadow-2);transform:translateY(-4px);}
+h1{
+  font-family:var(--heading-font);
+  font-weight:700;
+  font-size:clamp(2rem,5vw,3rem);
+  margin-bottom:16px;
+}
+h2{
+  font-family:var(--heading-font);
+  font-weight:600;
+  font-size:clamp(1.5rem,4vw,2.5rem);
+  margin-bottom:12px;
+}
+p{margin-bottom:16px;}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 24px;
+  border:none;
+  border-radius:var(--radius-btn);
+  font-weight:600;
+  font-family:var(--heading-font);
+  cursor:pointer;
+  transition:background-color var(--transition),transform var(--transition);
+}
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+}
+.btn-primary:hover,.btn-primary:focus-visible{background:#006666;transform:translateY(-2px);}
+.btn-secondary{
+  background:var(--secondary);
+  color:#333;
+}
+.btn-secondary:hover,.btn-secondary:focus-visible{background:#E6C200;transform:translateY(-2px);}
+.input{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:var(--radius-btn);
+  font-family:var(--body-font);
+  transition:border-color var(--transition);
+  margin-bottom:16px;
+}
+.input:focus-visible{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(0,128,128,0.2);
+}
+label{
+  display:block;
+  font-weight:600;
+  margin-bottom:4px;
+}
+.checkbox-group{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:16px;
+}
+.error-msg{
+  color:var(--error);
+  font-size:0.875rem;
+  margin-top:-12px;
+  margin-bottom:12px;
+}
+footer{
+  background:#f9f9f9;
+  padding:32px 0;
+  text-align:center;
+  font-size:0.875rem;
+}
+footer a{color:var(--primary);}
+footer a:hover{color:var(--secondary);}
+.animate-on-scroll{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 600ms ease-out,transform 600ms ease-out;
+}
+.animate-on-scroll.in-view{
+  opacity:1;
+  transform:none;
+}
+@media (min-width:768px){
+  nav ul{display:flex;gap:24px;}
+  nav button.hamburger{display:none;}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<header>
+  <div class="container">
+    <nav aria-label="Main navigation">
+      <a href="#" class="logo">Scribe Hub</a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" class="active" aria-current="page">Login</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="mobile-panel" id="mobile-nav" aria-modal="true" role="dialog">
+        <button class="close" aria-label="Close menu"><i data-lucide="x"></i></button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html" class="active" aria-current="page">Login</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="container hero animate-on-scroll">
+    <div class="hero-img">
+      <img src="https://picsum.photos/600/400?random=12" alt="A professional workspace with a laptop and notebook">
+    </div>
+    <div class="hero-form">
+      <div class="card animate-on-scroll">
+        <h1>Welcome Back</h1>
+        <p>Access your Scribe Hub dashboard by signing in with your credentials.</p>
+        <form id="loginForm" novalidate>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" class="input" placeholder="you@example.com" required aria-required="true">
+          <span class="error-msg" id="emailError" role="alert"></span>
+
+          <label for="password">Password</label>
+          <div style="position:relative;">
+            <input type="password" id="password" name="password" class="input" placeholder="••••••••" required aria-required="true">
+            <button type="button" aria-label="Toggle password visibility" class="btn btn-secondary" style="position:absolute;right:4px;top:4px;height:calc(100% - 8px);padding:0 8px;font-size:0.9rem;"> 
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <span class="error-msg" id="passwordError" role="alert"></span>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="remember" name="remember">
+            <label for="remember">Remember me</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" aria-label="Log in">
+            <i data-lucide="log-in"></i>Log In
+          </button>
+        </form>
+        <p style="margin-top:16px;">
+          <a href="forgot.html">Forgot password?</a> | 
+          <a href="signup.html">Don’t have an account? Sign up</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2024 Scribe Hub. All rights reserved.</p>
+    <p>
+      <a href="mailto:support@scribehub.com">support@scribehub.com</a> |
+      <a href="tel:+1234567890">+1 (234) 567‑890</a>
+    </p>
+    <p>
+      <a href="privacy.html">Privacy Policy</a> | 
+      <a href="terms.html">Terms of Service</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+lucide.createIcons();
+document.addEventListener('DOMContentLoaded', function(){
+  const hamburger = document.querySelector('.hamburger');
+  const mobilePanel = document.getElementById('mobile-nav');
+  const closeBtn = mobilePanel.querySelector('.close');
+
+  hamburger.addEventListener('click', () => {
+    const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', !expanded);
+    mobilePanel.classList.toggle('open');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    hamburger.setAttribute('aria-expanded', 'false');
+    mobilePanel.classList.remove('open');
+  });
+
+  // Password visibility toggle
+  const eyeBtn = document.querySelector('#password + button');
+  const passwordInput = document.getElementById('password');
+  eyeBtn.addEventListener('click', () => {
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+    const icon = eyeBtn.querySelector('i');
+    icon.setAttribute('data-lucide', type === 'password' ? 'eye' : 'eye-off');
+    lucide.createIcons();
+  });
+
+  // Form validation
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+    const email = form.email.value.trim();
+    const password = form.password.value.trim();
+
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    emailError.textContent = '';
+    passwordError.textContent = '';
+
+    if(email === ''){
+      emailError.textContent = 'Email is required.';
+      valid = false;
+    } else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      emailError.textContent = 'Enter a valid email address.';
+      valid = false;
+    }
+
+    if(password === ''){
+      passwordError.textContent = 'Password is required.';
+      valid = false;
+    } else if(password.length < 6){
+      passwordError.textContent = 'Password must be at least 6 characters.';
+      valid = false;
+    }
+
+    if(valid){
+      // Simulate successful login (replace with real auth in production)
+      alert('Login successful! Redirecting...');
+      window.location.href = 'dashboard.html';
+    }
+  });
+
+  // Animate on scroll
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.1});
+
+  document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+});
+</script>
+</body>
+</html>

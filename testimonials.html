@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Testimonials – ScribeHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-primary: 'Inter', sans-serif;
+      --clr-primary: #0066ff;
+      --clr-primary-dark: #0052cc;
+      --clr-secondary: #0066ff;
+      --clr-bg: #f9fafb;
+      --clr-bg-dark: #e5e7eb;
+      --clr-text: #111827;
+      --clr-muted: #6b7280;
+      --radius: .5rem;
+      --gap: 1.5rem;
+      --transition: .3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-primary);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius);
+      padding: .75rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      transition: var(--transition);
+    }
+    .btn-primary { background: var(--clr-primary); color: #fff; }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--clr-primary-dark); }
+    .btn-secondary { background: var(--clr-secondary); color: #fff; }
+    .btn-secondary:hover, .btn-secondary:focus-visible { background: var(--clr-primary-dark); }
+    .container { width: min(90%, 1200px); margin-inline: auto; padding: 2rem var(--gap); }
+    header, footer { background: #fff; }
+    nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: var(--gap); }
+    .nav-links a { padding: .5rem; }
+    .nav-toggle { display: none; }
+    .hero { text-align: center; padding: 4rem var(--gap); background: var(--clr-bg-dark); }
+    .hero h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 4vw, 2.5rem); }
+    .hero p { margin: 0; color: var(--clr-muted); }
+    .section { padding: 4rem var(--gap); }
+    .section-title { margin-bottom: 2rem; font-size: clamp(1.75rem, 5vw, 2.5rem); text-align: center; }
+    .carousel { position: relative; overflow: hidden; }
+    .carousel-track { display: flex; transition: transform .5s var(--transition); }
+    .testimonial { min-width: 100%; padding: var(--gap); }
+    .testimonial-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      padding: 2rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .testimonial-card p { margin: 0 0 1rem; }
+    .testimonial-card .author { font-weight: 600; }
+    .carousel-nav {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .carousel-nav button {
+      pointer-events: all;
+      background: rgba(0,0,0,.5);
+      color: #fff;
+      border-radius: 50%;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logos-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+    .final-cta { text-align: center; background: var(--clr-bg-dark); }
+    .final-cta h2 { margin-bottom: 1.5rem; }
+    footer { padding: 2rem var(--gap); background: #fff; }
+    .footer-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .footer-grid h3 { margin-top: 0; }
+    .footer-grid ul { list-style: none; padding: 0; margin: 0; }
+    .footer-grid a { color: var(--clr-primary); }
+    .text-center { text-align: center; }
+    .mt-24 { margin-top: 2.5rem; }
+    .visible { opacity: 1; transform: none; transition: opacity .6s var(--transition), transform .6s var(--transition); }
+    .animate-on-scroll { opacity: 0; transform: translateY(2rem); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; width: 100%; }
+      .nav-toggle { display: block; background: none; border: none; font-size: 1.5rem; }
+      .nav-open .nav-links { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a href="index.html" class="logo"><strong>ScribeHub</strong></a>
+        <button class="nav-toggle" aria-controls="nav-panel" aria-expanded="false" aria-label="Toggle navigation">
+          <span data-lucide="menu"></span>
+        </button>
+        <ul class="nav-links" id="nav-panel" aria-hidden="true">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title">What Our Clients Say</h1>
+        <p>Real feedback from businesses that trust ScribeHub.</p>
+      </div>
+    </section>
+
+    <section class="section testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 id="testimonials-title" class="section-title">Testimonials</h2>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <article class="testimonial">
+              <div class="testimonial-card">
+                <p>"ScribeHub transformed our content strategy, delivering measurable ROI within weeks."</p>
+                <p class="author">– Alex Rivera, Marketing Director, TechNova</p>
+              </div>
+            </article>
+            <article class="testimonial">
+              <div class="testimonial-card">
+                <p>"Their team understood our brand voice instantly and produced high-quality copy that resonated with our audience."</p>
+                <p class="author">– Maya Patel, Founder, HealthPulse</p>
+              </div>
+            </article>
+            <article class="testimonial">
+              <div class="testimonial-card">
+                <p>"The SEO-optimized blog posts drove a 45% increase in organic traffic for our site."</p>
+                <p class="author">– Liam Chen, Content Manager, FinWise</p>
+              </div>
+            </article>
+            <article class="testimonial">
+              <div class="testimonial-card">
+                <p>"Their storytelling approach helped us launch a successful product campaign."</p>
+                <p class="author">– Sofia Martinez, Brand Lead, StyleNest</p>
+              </div>
+            </article>
+          </div>
+          <div class="carousel-nav">
+            <button class="prev" aria-label="Previous testimonial"><span data-lucide="chevron-left"></span></button>
+            <button class="next" aria-label="Next testimonial"><span data-lucide="chevron-right"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section client-logos" aria-labelledby="clients-title">
+      <div class="container">
+        <h2 id="clients-title" class="section-title">Trusted By</h2>
+        <div class="logos-grid">
+          <img src="https://picsum.photos/200/80?random=1" alt="Client logo – TechNova">
+          <img src="https://picsum.photos/200/80?random=2" alt="Client logo – HealthPulse">
+          <img src="https://picsum.photos/200/80?random=3" alt="Client logo – FinWise">
+          <img src="https://picsum.photos/200/80?random=4" alt="Client logo – StyleNest">
+          <img src="https://picsum.photos/200/80?random=5" alt="Client logo – EduFuture">
+          <img src="https://picsum.photos/200/80?random=6" alt="Client logo – EcoGear">
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Ready to experience the difference?</h2>
+        <button class="btn-primary btn"><span data-lucide="mail"></span>Request Quote Now</button>
+        <button class="btn-secondary btn mt-24"><span data-lucide="book-open"></span>Read Our Case Studies</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <section>
+        <h3>About ScribeHub</h3>
+        <p>We craft compelling content that drives results for businesses worldwide.</p>
+      </section>
+      <section>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Contact</h3>
+        <address>
+          123 Content Lane<br>
+          City, State 12345<br>
+          Email: <a href="mailto:info@scribehub.com">info@scribehub.com</a><br>
+          Phone: <a href="tel:+15551234567">+1 (555) 123‑4567</a>
+        </address>
+      </section>
+      <section>
+        <h3>Follow Us</h3>
+        <ul class="social-links">
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><span data-lucide="facebook"></span>Facebook</a></li>
+          <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><span data-lucide="twitter"></span>Twitter</a></li>
+          <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><span data-lucide="linkedin"></span>LinkedIn</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="text-center mt-24">
+      <p>&copy; 2026 ScribeHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+
+    const carouselTrack = document.querySelector('.carousel-track');
+    const slides = Array.from(document.querySelectorAll('.testimonial'));
+    const nextBtn = document.querySelector('.next');
+    const prevBtn = document.querySelector('.prev');
+    let currentIndex = 0;
+    const slideWidth = slides[0].getBoundingClientRect().width;
+
+    const setPosition = () => {
+      carouselTrack.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+    };
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      setPosition();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      setPosition();
+    });
+
+    let autoRotate = setInterval(() => nextBtn.click(), 7000);
+    const carousel = document.querySelector('.carousel');
+    carousel.addEventListener('mouseenter', () => clearInterval(autoRotate));
+    carousel.addEventListener('mouseleave', () => {
+      autoRotate = setInterval(() => nextBtn.click(), 7000);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const overlay = document.createElement('div');
+    overlay.className = 'overlay';
+    overlay.style.position = 'fixed';
+    overlay.style.inset = '0';
+    overlay.style.background = 'rgba(0,0,0,.5)';
+    overlay.style.zIndex = '10';
+    overlay.style.display = 'none';
+    document.body.appendChild(overlay);
+
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !expanded);
+      document.body.classList.toggle('nav-open');
+      const navPanel = document.getElementById('nav-panel');
+      navPanel.setAttribute('aria-hidden', expanded);
+      overlay.style.display = expanded ? 'none' : 'block';
+    });
+
+    overlay.addEventListener('click', () => {
+      document.body.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.getElementById('nav-panel').setAttribute('aria-hidden', 'true');
+      overlay.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ScribeHub Blog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0066ff;
+  --secondary:#e0e7ff;
+  --danger:#ff4d4f;
+  --warning:#faad14;
+  --success:#52c41a;
+  --gray-100:#f5f5f5;
+  --gray-200:#e8e8e8;
+  --gray-300:#d9d9d9;
+  --gray-400:#bfbfbf;
+  --gray-500:#8c8c8c;
+  --gray-600:#595959;
+  --gray-700:#434343;
+  --gray-800:#262626;
+  --gray-900:#141414;
+  --radius:0.5rem;
+  --spacing:1rem;
+  --font-sans:"Inter",system-ui,sans-serif;
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+html{
+  font-size:100%;
+  scroll-behavior:smooth;
+}
+body{
+  font-family:var(--font-sans);
+  line-height:1.5;
+  color:#333;
+  background:#fff;
+}
+a{
+  color:var(--primary);
+  text-decoration:none;
+}
+a:hover,
+a:focus{
+  text-decoration:underline;
+}
+header{
+  position:sticky;
+  top:0;
+  background:#fff;
+  z-index:1000;
+  box-shadow:0 2px 4px rgba(0,0,0,.05);
+}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:var(--spacing);
+  max-width:90%;
+  margin:auto;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:var(--spacing);
+}
+nav a{
+  font-weight:600;
+}
+nav .nav-toggle{
+  display:none;
+}
+.main{
+  max-width:90%;
+  margin:auto;
+  padding:var(--spacing);
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.5rem;
+  font-weight:600;
+  border:none;
+  border-radius:var(--radius);
+  padding:0.75rem 1.5rem;
+  cursor:pointer;
+  transition:background .3s,transform .2s;
+}
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+}
+.btn-primary:hover,
+.btn-primary:focus{
+  background:#0052cc;
+}
+.btn-primary:active{
+  transform:scale(0.98);
+}
+.btn-secondary{
+  background:var(--secondary);
+  color:#000;
+}
+.btn-secondary:hover,
+.btn-secondary:focus{
+  background:#c3d2ff;
+}
+.category-buttons .btn{
+  background:var(--gray-200);
+  color:#000;
+}
+.category-buttons .btn.active,
+.category-buttons .btn:hover,
+.category-buttons .btn:focus{
+  background:var(--primary);
+  color:#fff;
+}
+.card{
+  background:#fff;
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+  transition:transform .3s;
+}
+.card:hover,
+.card:focus-within{
+  transform:translateY(-4px);
+}
+.card img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.card-content{
+  padding:var(--spacing);
+}
+.posts{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:var(--spacing);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:var(--spacing);
+  margin-top:var(--spacing);
+}
+.footer-grid ul{
+  list-style:none;
+}
+.footer-grid a{
+  color:#555;
+}
+.footer-grid a:hover,
+.footer-grid a:focus{
+  color:#000;
+}
+.animate-on-scroll{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .6s ease-out,transform .6s ease-out;
+}
+.animate-on-scroll.visible{
+  opacity:1;
+  transform:none;
+}
+@media (max-width:768px){
+  nav ul{
+    flex-direction:column;
+    gap:0.5rem;
+    display:none;
+  }
+  nav ul.show{
+    display:flex;
+  }
+  .nav-toggle{
+    display:block;
+    background:none;
+    border:none;
+    font-size:1.5rem;
+    cursor:pointer;
+  }
+}
+@media (max-width:480px){
+  .category-buttons{
+    flex-wrap:wrap;
+  }
+  .category-buttons .btn{
+    flex:1 1 45%;
+    margin-bottom:0.5rem;
+  }
+}
+</style>
+</head>
+<body>
+<script src="https://unpkg.com/lucide@latest"></script>
+<header>
+  <nav aria-label="Main navigation">
+    <a href="index.html" class="logo"><strong>ScribeHub</strong></a>
+    <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
+      <i data-lucide="menu"></i>
+    </button>
+    <ul id="primary-navigation">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="main">
+  <section class="hero animate-on-scroll" aria-label="Blog introduction">
+    <h1>Insights &amp; Trends</h1>
+    <p>Explore the latest articles from our experts.</p>
+  </section>
+
+  <section class="search-filter">
+    <div class="search-bar" style="display:flex;gap:var(--spacing);margin-bottom:var(--spacing);">
+      <input type="search" id="search-input" placeholder="Search posts..." aria-label="Search posts">
+      <button id="search-btn" aria-label="Search"><i data-lucide="search"></i></button>
+    </div>
+
+    <div class="category-buttons" style="display:flex;gap:var(--spacing);margin-bottom:var(--spacing);">
+      <button class="btn" data-category="all" aria-pressed="true">All</button>
+      <button class="btn" data-category="Content Strategy">Content Strategy</button>
+      <button class="btn" data-category="SEO">SEO</button>
+      <button class="btn" data-category="Copywriting">Copywriting</button>
+    </div>
+  </section>
+
+  <section class="posts animate-on-scroll" aria-label="Blog posts list">
+    <article class="card post-card" data-category="Content Strategy">
+      <img src="https://picsum.photos/600/400?random=1" alt="Illustration for Content Strategy article">
+      <div class="card-content">
+        <h2>Mastering Content Strategy</h2>
+        <p>Learn how to build a content plan that drives traffic and conversions.</p>
+        <a href="#" class="btn btn-primary">Read More</a>
+      </div>
+    </article>
+    <article class="card post-card" data-category="SEO">
+      <img src="https://picsum.photos/600/400?random=2" alt="Illustration for SEO article">
+      <div class="card-content">
+        <h2>SEO Best Practices 2026</h2>
+        <p>Stay ahead with the latest SEO techniques and algorithm updates.</p>
+        <a href="#" class="btn btn-primary">Read More</a>
+      </div>
+    </article>
+    <article class="card post-card" data-category="Copywriting">
+      <img src="https://picsum.photos/600/400?random=3" alt="Illustration for Copywriting article">
+      <div class="card-content">
+        <h2>Copywriting that Converts</h2>
+        <p>Discover the secrets of persuasive copy that drives sales.</p>
+        <a href="#" class="btn btn-primary">Read More</a>
+      </div>
+    </article>
+    <article class="card post-card" data-category="Content Strategy">
+      <img src="https://picsum.photos/600/400?random=4" alt="Illustration for Content Strategy article">
+      <div class="card-content">
+        <h2>Content Repurposing Techniques</h2>
+        <p>Maximize ROI by turning existing content into multiple formats.</p>
+        <a href="#" class="btn btn-primary">Read More</a>
+      </div>
+    </article>
+    <article class="card post-card" data-category="SEO">
+      <img src="https://picsum.photos/600/400?random=5" alt="Illustration for SEO article">
+      <div class="card-content">
+        <h2>Local SEO Essentials</h2>
+        <p>Boost your local presence and attract nearby customers.</p>
+        <a href="#" class="btn btn-primary">Read More</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="final-cta animate-on-scroll" style="text-align:center;padding:var(--spacing);background:var(--secondary);border-radius:var(--radius);margin-top:var(--spacing);">
+    <h2>Stay Updated – Subscribe to Our Newsletter</h2>
+    <button class="btn btn-primary" aria-label="Subscribe to newsletter">Subscribe</button>
+  </section>
+</main>
+
+<footer style="background:#f5f5f5;padding:var(--spacing);margin-top:var(--spacing);">
+  <div class="footer-grid">
+    <div>
+      <h3>Company</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="login.html">Client Login</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:info@scribehub.com">info@scribehub.com</a></p>
+      <p>Phone: <a href="tel:+15551234567">+1 (555) 123‑4567</a></p>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <ul style="display:flex;gap:var(--spacing);list-style:none;">
+        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="https://picsum.photos/30/30?random=1" alt="Facebook"></a></li>
+        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><img src="https://picsum.photos/30/30?random=2" alt="Twitter"></a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><img src="https://picsum.photos/30/30?random=3" alt="LinkedIn"></a></li>
+      </ul>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:var(--spacing);">© 2026 ScribeHub. <a href="#" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  lucide.createIcons();
+  const navToggle=document.querySelector('.nav-toggle');
+  const primaryNav=document.getElementById('primary-navigation');
+  navToggle.addEventListener('click',function(){
+    const expanded=navToggle.getAttribute('aria-expanded')==='true';
+    navToggle.setAttribute('aria-expanded',!expanded);
+    primaryNav.classList.toggle('show');
+  });
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+  const categoryButtons=document.querySelectorAll('.category-buttons .btn');
+  const posts=document.querySelectorAll('.post-card');
+  categoryButtons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const cat=btn.dataset.category;
+      categoryButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      posts.forEach(p=>{
+        if(cat==='all' || p.dataset.category===cat){
+          p.style.display='';
+        }else{
+          p.style.display='none';
+        }
+      });
+    });
+  });
+  const searchInput=document.getElementById('search-input');
+  const searchBtn=document.getElementById('search-btn');
+  function performSearch(){
+    const query=searchInput.value.toLowerCase();
+    posts.forEach(p=>{
+      const title=p.querySelector('h2').textContent.toLowerCase();
+      const excerpt=p.querySelector('p').textContent.toLowerCase();
+      p.style.display=(title.includes(query)||excerpt.includes(query))?'':'none';
+    });
+  }
+  searchBtn.addEventListener('click',performSearch);
+  searchInput.addEventListener('keypress',e=>{if(e.key==='Enter')performSearch();});
+});
+</script>
+</body>
+</html>

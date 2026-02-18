@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About – ScribeHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about ScribeHub, our mission, values, and the passionate team behind the platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --primary:#008080;
+      --primary-dark:#006666;
+      --secondary:#FFD700;
+      --secondary-dark:#E6C200;
+      --accent:#F5F5DC;
+      --bg:#FFFFFF;
+      --text:#333333;
+      --error:#D32F2F;
+      --success:#388E3C;
+      --heading-font:"Montserrat",Helvetica,Arial,sans-serif;
+      --body-font:"Open Sans",Helvetica,Arial,sans-serif;
+      --shadow-1:0 1px 3px rgba(0,0,0,0.12),0 1px 2px rgba(0,0,0,0.24);
+      --shadow-2:0 4px 6px rgba(0,0,0,0.10),0 2px 4px rgba(0,0,0,0.08);
+      --transition:250ms cubic-bezier(0.4,0,0.2,1);
+      --radius:8px;
+    }
+    *, *::before, *::after {box-sizing:border-box;}
+    html {scroll-behavior:smooth;}
+    body {
+      margin:0;
+      font-family:var(--body-font);
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+    a {color:var(--primary);text-decoration:none;transition:color var(--transition);}
+    a:hover,a:focus-visible {color:var(--primary-dark);}
+    .skip-link {
+      position:absolute;
+      left:-999px;
+      top:auto;
+      width:1px;
+      height:1px;
+      overflow:hidden;
+    }
+    .skip-link:focus-visible {
+      left:1rem;
+      top:1rem;
+      width:auto;
+      height:auto;
+      padding:0.5rem 1rem;
+      background:#fff;
+      color:#000;
+      border-radius:4px;
+      z-index:1000;
+    }
+    header {background:var(--bg);box-shadow:var(--shadow-1);position:sticky;top:0;z-index:10;}
+    .container {max-width:1280px;margin:auto;padding:0 1.5rem;}
+    nav {display:flex;align-items:center;justify-content:space-between;height:4rem;}
+    .nav-logo {font-size:1.5rem;font-weight:600;font-family:var(--heading-font);color:var(--primary);}
+    .nav-links {display:none;}
+    .nav-links a {margin-left:1.5rem;font-weight:600;}
+    .nav-links a.active {border-bottom:2px solid var(--primary);}
+    .nav-toggle {background:none;border:none;cursor:pointer;color:var(--text);display:flex;align-items:center;}
+    .mobile-nav {
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.4);
+      transform:translateX(-100%);
+      transition:transform var(--transition);
+      display:flex;
+      align-items:flex-start;
+      justify-content:flex-start;
+      z-index:20;
+    }
+    .mobile-nav.open {transform:translateX(0);}
+    .mobile-panel {
+      width:80%;
+      max-width:300px;
+      background:var(--bg);
+      height:100%;
+      padding:2rem 1.5rem;
+      box-shadow:var(--shadow-2);
+      position:relative;
+    }
+    .mobile-close {position:absolute;top:1rem;right:1rem;background:none;border:none;cursor:pointer;color:var(--text);}
+    .mobile-nav a {display:block;margin:1rem 0;font-size:1.125rem;font-weight:600;}
+    main {padding:2rem 0;}
+    h1,h2,h3,h4 {font-family:var(--heading-font);margin:0 0 1rem;}
+    h1 {font-size:clamp(2.5rem,5vw,4rem);color:var(--primary);}
+    h2 {font-size:clamp(2rem,4vw,3rem);color:var(--primary);}
+    h3 {font-size:clamp(1.5rem,3vw,2rem);}
+    .section {padding:4rem 0;}
+    .hero {
+      display:grid;
+      grid-template-columns:1fr;
+      gap:2rem;
+      align-items:center;
+    }
+    .hero img {width:100%;border-radius:var(--radius);box-shadow:var(--shadow-1);}
+    .hero-content {text-align:center;}
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:0.5rem;
+      padding:0.75rem 1.5rem;
+      border:none;
+      border-radius:var(--radius);
+      font-weight:600;
+      font-family:var(--heading-font);
+      cursor:pointer;
+      transition:background-color var(--transition),transform var(--transition);
+      min-height:44px;
+    }
+    .btn-primary {background:var(--primary);color:#fff;}
+    .btn-primary:hover,.btn-primary:focus-visible {background:var(--primary-dark);transform:translateY(-2px);}
+    .btn-secondary {background:var(--secondary);color:#333;}
+    .btn-secondary:hover,.btn-secondary:focus-visible {background:var(--secondary-dark);transform:translateY(-2px);}
+    .card {
+      background:#fff;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow-1);
+      overflow:hidden;
+      transition:box-shadow var(--transition),transform var(--transition);
+    }
+    .card:hover,.card:focus-visible {box-shadow:var(--shadow-2);transform:translateY(-4px);}
+    .card img {width:100%;height:200px;object-fit:cover;}
+    .card-body {padding:1rem;}
+    .team-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;}
+    .form-group {margin-bottom:1rem;}
+    .form-group label {display:block;margin-bottom:0.5rem;font-weight:600;}
+    .input {
+      width:100%;
+      padding:0.75rem;
+      border:1px solid #ccc;
+      border-radius:var(--radius);
+      font-family:var(--body-font);
+      transition:border-color var(--transition);
+    }
+    .input:focus-visible {
+      outline:none;
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(0,128,128,0.2);
+    }
+    .error-msg {color:var(--error);font-size:0.875rem;display:none;}
+    .animate-on-scroll {opacity:0;transform:translateY(24px);transition:opacity 600ms ease-out,transform 600ms ease-out;}
+    .in-view {opacity:1;transform:none;}
+    footer {background:var(--accent);padding:2rem 0;text-align:center;}
+    .footer-links a {margin:0 0.5rem;color:var(--text);}
+    @media (min-width:640px) {
+      .nav-links {display:flex;}
+      .nav-toggle {display:none;}
+    }
+    @media (min-width:1024px) {
+      .hero {grid-template-columns:1fr 1fr;}
+      .hero-content {text-align:left;}
+    }
+    :focus-visible {outline:3px solid var(--primary);outline-offset:2px;}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="container">
+      <nav aria-label="Primary Navigation">
+        <a href="index.html" class="nav-logo">ScribeHub</a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle"><i data-lucide="menu"></i></button>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html" class="active" aria-current="page">About</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <div class="mobile-panel">
+        <button class="mobile-close" aria-label="Close menu" id="mobileClose"><i data-lucide="x"></i></button>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="section hero animate-on-scroll">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-content">
+            <h1>Our Story</h1>
+            <p>At ScribeHub we empower creators with intuitive tools and collaborative platforms that turn ideas into reality.</p>
+            <a href="#team" class="btn btn-primary"><i data-lucide="users"></i>Meet the Team</a>
+          </div>
+          <img src="https://picsum.photos/800/600?random=42" alt="A modern office space with diverse team members collaborating">
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="section animate-on-scroll" id="mission">
+      <div class="container">
+        <h2>Our Mission</h2>
+        <p>We strive to simplify content creation, foster community, and deliver seamless experiences that inspire innovation.</p>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section animate-on-scroll" id="values">
+      <div class="container">
+        <h2>Core Values</h2>
+        <ul>
+          <li><strong>Innovation:</strong> Constantly evolving to meet creators' needs.</li>
+          <li><strong>Integrity:</strong> Transparent and trustworthy in every interaction.</li>
+          <li><strong>Collaboration:</strong> Building together, sharing success.</li>
+          <li><strong>Excellence:</strong> Delivering high‑quality solutions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section animate-on-scroll" id="team">
+      <div class="container">
+        <h2>Meet the Team</h2>
+        <div class="team-grid">
+          <div class="card" tabindex="0">
+            <img src="https://picsum.photos/400/300?random=1" alt="Portrait of Maya Patel, Chief Executive Officer">
+            <div class="card-body">
+              <h3>Maya Patel</h3>
+              <p>Chief Executive Officer</p>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <img src="https://picsum.photos/400/300?random=2" alt="Portrait of Luis García, Head of Product">
+            <div class="card-body">
+              <h3>Luis García</h3>
+              <p>Head of Product</p>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <img src="https://picsum.photos/400/300?random=3" alt="Portrait of Aisha Khan, Lead Engineer">
+            <div class="card-body">
+              <h3>Aisha Khan</h3>
+              <p>Lead Engineer</p>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <img src="https://picsum.photos/400/300?random=4" alt="Portrait of Daniel O'Connor, Community Manager">
+            <div class="card-body">
+              <h3>Daniel O'Connor</h3>
+              <p>Community Manager</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="section animate-on-scroll" id="contact-cta">
+      <div class="container">
+        <h2>Get in Touch</h2>
+        <p>Have a question or want to join our growing community? Drop us a line.</p>
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Name<span aria-hidden="true">*</span></label>
+            <input type="text" id="name" class="input" required aria-required="true">
+            <span class="error-msg" id="error-name">Please enter your name.</span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email<span aria-hidden="true">*</span></label>
+            <input type="email" id="email" class="input" required aria-required="true">
+            <span class="error-msg" id="error-email">Please enter a valid email.</span>
+          </div>
+          <div class="form-group">
+            <label for="message">Message<span aria-hidden="true">*</span></label>
+            <textarea id="message" class="input" rows="4" required aria-required="true"></textarea>
+            <span class="error-msg" id="error-message">Please write a message.</span>
+          </div>
+          <button type="submit" class="btn btn-primary"><i data-lucide="send"></i>Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 ScribeHub. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="services.html">Services</a> |
+        <a href="portfolio.html">Portfolio</a> |
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Follow us:
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><i data-lucide="facebook"></i></a>
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i data-lucide="twitter"></i></a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin"></i></a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile navigation toggle
+    const navToggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileClose = document.getElementById('mobileClose');
+
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
+      navToggle.setAttribute('aria-expanded', !expanded);
+      mobileNav.classList.toggle('open');
+      mobileNav.setAttribute('aria-hidden', expanded);
+    });
+
+    mobileClose.addEventListener('click', () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      mobileNav.classList.remove('open');
+      mobileNav.setAttribute('aria-hidden', 'true');
+    });
+
+    // IntersectionObserver for scroll animations
+    const observerOptions = {
+      threshold: 0.1
+    };
+    const animateOnScroll = document.querySelectorAll('.animate-on-scroll');
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    animateOnScroll.forEach(el => observer.observe(el));
+
+    // Form validation
+    const form = document.getElementById('contactForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+
+    const errorName = document.getElementById('error-name');
+    const errorEmail = document.getElementById('error-email');
+    const errorMessage = document.getElementById('error-message');
+
+    form.addEventListener('submit', (e) => {
+      let valid = true;
+
+      // Name validation
+      if(nameInput.value.trim() === ''){
+        errorName.style.display = 'block';
+        valid = false;
+      } else {
+        errorName.style.display = 'none';
+      }
+
+      // Email validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailPattern.test(emailInput.value.trim())){
+        errorEmail.style.display = 'block';
+        valid = false;
+      } else {
+        errorEmail.style.display = 'none';
+      }
+
+      // Message validation
+      if(messageInput.value.trim() === ''){
+        errorMessage.style.display = 'block';
+        valid = false;
+      } else {
+        errorMessage.style.display = 'none';
+      }
+
+      if(!valid){
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

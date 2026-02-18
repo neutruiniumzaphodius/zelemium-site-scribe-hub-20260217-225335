@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio – ScribeHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:#0a66c2;
+      --secondary:#f2f2f2;
+      --text:#111;
+      --muted:#555;
+      --bg:#fff;
+      --spacing-4:0.25rem;
+      --spacing-8:0.5rem;
+      --spacing-12:0.75rem;
+      --spacing-16:1rem;
+      --spacing-20:1.25rem;
+      --spacing-24:1.5rem;
+      --spacing-32:2rem;
+      --spacing-40:2.5rem;
+      --spacing-48:3rem;
+      --font-base:1rem;
+      --font-lg:1.125rem;
+      --font-xl:1.5rem;
+      --transition:0.3s ease;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter',sans-serif;
+      line-height:1.5;
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{color:var(--primary);text-decoration:none}
+    a:focus{outline:2px solid var(--primary);outline-offset:2px}
+    button{
+      font-family:inherit;
+      cursor:pointer;
+      border:none;
+      background:none;
+      padding:var(--spacing-12) var(--spacing-20);
+      border-radius:4px;
+      transition:var(--transition);
+    }
+    button:focus{outline:2px solid var(--primary);outline-offset:2px}
+    .skip-link{
+      position:absolute;
+      left:-999px;
+      top:auto;
+      width:1px;
+      height:1px;
+      overflow:hidden;
+    }
+    .skip-link:focus{
+      left:var(--spacing-16);
+      top:var(--spacing-16);
+      width:auto;
+      height:auto;
+      background:#fff;
+      padding:var(--spacing-8) var(--spacing-12);
+      border:2px solid var(--primary);
+      z-index:1000;
+    }
+    header{
+      background:var(--secondary);
+      padding:var(--spacing-24) var(--spacing-16);
+    }
+    .container{
+      max-width:1200px;
+      width:90%;
+      margin:auto;
+    }
+    .logo{
+      font-size:var(--font-xl);
+      font-weight:600;
+      color:var(--primary);
+    }
+    nav{
+      margin-top:var(--spacing-12);
+    }
+    nav ul{
+      display:flex;
+      flex-wrap:wrap;
+      gap:var(--spacing-16);
+      list-style:none;
+    }
+    nav a{
+      font-weight:600;
+    }
+    .nav-toggle{
+      display:none;
+      background:none;
+      border:none;
+    }
+    .nav-toggle svg{
+      width:24px;
+      height:24px;
+    }
+    main{
+      padding:var(--spacing-24) var(--spacing-16);
+    }
+    h1{
+      font-size:var(--font-xl);
+      margin-bottom:var(--spacing-24);
+    }
+    h2{
+      font-size:var(--font-lg);
+      margin-top:var(--spacing-32);
+      margin-bottom:var(--spacing-16);
+    }
+    .grid{
+      display:grid;
+      gap:var(--spacing-24);
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    }
+    .card{
+      background:#fff;
+      border:1px solid #e0e0e0;
+      border-radius:4px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:var(--transition);
+    }
+    .card:hover{
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .card img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+    .card-content{
+      padding:var(--spacing-16);
+      flex-grow:1;
+    }
+    .card-content h3{
+      font-size:var(--font-lg);
+      margin-bottom:var(--spacing-12);
+    }
+    .card-content p{
+      margin-bottom:var(--spacing-16);
+    }
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+      border-radius:4px;
+      text-align:center;
+      display:inline-block;
+    }
+    .btn-primary:hover{
+      background:#084b8a;
+    }
+    .filter-group{
+      margin-bottom:var(--spacing-24);
+    }
+    .filter-group button{
+      background:var(--secondary);
+      color:var(--text);
+      margin-right:var(--spacing-8);
+    }
+    .filter-group button[aria-pressed="true"]{
+      background:var(--primary);
+      color:#fff;
+    }
+    .logo-grid{
+      display:flex;
+      flex-wrap:wrap;
+      gap:var(--spacing-24);
+      align-items:center;
+      justify-content:center;
+    }
+    .logo-grid img{
+      max-width:150px;
+      height:auto;
+    }
+    footer{
+      background:var(--secondary);
+      padding:var(--spacing-24) var(--spacing-16);
+    }
+    .footer-grid{
+      display:grid;
+      gap:var(--spacing-24);
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    }
+    .footer-grid h3{
+      margin-bottom:var(--spacing-12);
+    }
+    .footer-grid ul{
+      list-style:none;
+    }
+    .footer-grid a{
+      display:inline-block;
+      margin-right:var(--spacing-8);
+    }
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.5);
+      display:none;
+    }
+    .nav-open .overlay{
+      display:block;
+    }
+    .nav-open .mobile-nav{
+      transform:translateX(0);
+    }
+    .mobile-nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:250px;
+      height:100%;
+      background:#fff;
+      padding:var(--spacing-24) var(--spacing-16);
+      transform:translateX(-100%);
+      transition:var(--transition);
+    }
+    @media (max-width:768px){
+      .nav-toggle{
+        display:block;
+      }
+      nav ul{
+        display:none;
+      }
+      .mobile-nav{
+        display:block;
+      }
+    }
+    @media (max-width:600px){
+      .container{
+        width:95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="container">
+      <div class="logo">ScribeHub</div>
+      <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <svg aria-hidden="true"><use xlink:href="#menu"></use></svg>
+      </button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="login.html">Client Login</a></li>
+        </ul>
+      </nav>
+      <aside class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="login.html">Client Login</a></li>
+        </ul>
+      </aside>
+      <div class="overlay" tabindex="-1"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="container">
+      <h1>Our Portfolio</h1>
+
+      <div class="filter-group" role="group" aria-label="Project categories">
+        <button type="button" class="filter-btn" data-category="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-category="ecommerce" aria-pressed="false">eCommerce</button>
+        <button type="button" class="filter-btn" data-category="education" aria-pressed="false">Education</button>
+        <button type="button" class="filter-btn" data-category="finance" aria-pressed="false">Finance</button>
+        <button type="button" class="filter-btn" data-category="style" aria-pressed="false">Style</button>
+        <button type="button" class="filter-btn" data-category="tech" aria-pressed="false">Tech</button>
+      </div>
+
+      <section class="grid">
+        <article class="card project-item" data-category="tech">
+          <img src="https://picsum.photos/600/400?random=1" alt="TechNova project thumbnail">
+          <div class="card-content">
+            <h3>TechNova – Thought Leadership</h3>
+            <p>Created whitepapers that generated 1,200 qualified leads.</p>
+            <a href="#" class="btn-primary">View Case Study</a>
+          </div>
+        </article>
+
+        <article class="card project-item" data-category="health">
+          <img src="https://picsum.photos/600/400?random=2" alt="HealthPulse project thumbnail">
+          <div class="card-content">
+            <h3>HealthPulse – Content Strategy</h3>
+            <p>Developed a content calendar that increased engagement by 30%.</p>
+            <a href="#" class="btn-primary">View Case Study</a>
+          </div>
+        </article>
+
+        <article class="card project-item" data-category="finance">
+          <img src="https://picsum.photos/600/400?random=3" alt="FinWise project thumbnail">
+          <div class="card-content">
+            <h3>FinWise – Whitepapers</h3>
+            <p>Authored five industry‑leading whitepapers, generating 1,200 qualified leads.</p>
+            <a href="#" class="btn-primary">View Case Study</a>
+          </div>
+        </article>
+
+        <article class="card project-item" data-category="ecommerce">
+          <img src="https://picsum.photos/600/400?random=4" alt="StyleNest project thumbnail">
+          <div class="card-content">
+            <h3>StyleNest – eCommerce Copy Revamp</h3>
+            <p>Rewrote product descriptions for 2,000 SKUs, raising conversion rate by 22%.</p>
+            <a href="#" class="btn-primary">View Case Study</a>
+          </div>
+        </article>
+
+        <article class="card project-item" data-category="education">
+          <img src="https://picsum.photos/600/400?random=5" alt="EduFuture project thumbnail">
+          <div class="card-content">
+            <h3>EduFuture – Course Catalog</h3>
+            <p>Produced clear, persuasive copy for 30 online courses, increasing enrollment by 18%.</p>
+            <a href="#" class="btn-primary">View Case Study</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="client-logos">
+        <h2>Our Clients</h2>
+        <div class="logo-grid">
+          <img src="https://picsum.photos/150/80?random=1" alt="Client logo – TechNova">
+          <img src="https://picsum.photos/150/80?random=2" alt="Client logo – HealthPulse">
+          <img src="https://picsum.photos/150/80?random=3" alt="Client logo – FinWise">
+          <img src="https://picsum.photos/150/80?random=4" alt="Client logo – StyleNest">
+          <img src="https://picsum.photos/150/80?random=5" alt="Client logo – EduFuture">
+          <img src="https://picsum.photos/150/80?random=6" alt="Client logo – OtherCo">
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <section>
+        <h3>About ScribeHub</h3>
+        <p>We deliver high‑quality content solutions for businesses of all sizes.</p>
+      </section>
+      <section>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="login.html">Client Login</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Contact</h3>
+        <p>Email: <a href="mailto:info@scribehub.com">info@scribehub.com</a></p>
+        <p>Phone: <a href="tel:+15551234567">+1 (555) 123‑4567</a></p>
+      </section>
+      <section>
+        <h3>Follow Us</h3>
+        <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i data-lucide="facebook"></i></a>
+        <a href="#" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i data-lucide="twitter"></i></a>
+        <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin"></i></a>
+      </section>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+
+    // Scroll animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold:0.1});
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    // Category filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const category = btn.dataset.category;
+        filterButtons.forEach(b => b.setAttribute('aria-pressed','false'));
+        btn.setAttribute('aria-pressed','true');
+        projectItems.forEach(item => {
+          const match = category === 'all' || item.dataset.category.includes(category);
+          item.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Mobile navigation toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded',!expanded);
+      document.body.classList.toggle('nav-open');
+    });
+    // Close overlay with Escape
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && document.body.classList.contains('nav-open')){
+        navToggle.click();
+      }
+    });
+  </script>
+</body>
+</html>

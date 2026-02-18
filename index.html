@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScribeHub – Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --color-primary: #0066ff;
+      --color-primary-dark: #0044aa;
+      --color-secondary: #ff6600;
+      --color-bg: #f5f5f5;
+      --color-bg-dark: #111;
+      --color-text: #333;
+      --color-white: #fff;
+      --spacing-unit: 1rem;
+      --container-max: 90rem;
+      --border-radius: 0.5rem;
+      --transition: 0.3s ease;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-primary);
+      line-height: 1.6;
+      color: var(--color-text);
+      background-color: var(--color-white);
+    }
+    a { color: var(--color-primary); text-decoration: none; }
+    a:focus-visible, button:focus-visible, .nav-toggle:focus-visible, .nav-close:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    button { cursor: pointer; border: none; background: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container {
+      width: 90%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: var(--spacing-unit) 0;
+    }
+    header {
+      background: var(--color-bg-dark);
+      color: var(--color-white);
+      padding: var(--spacing-unit) 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      left: 0;
+      top: 0;
+      width: auto;
+      height: auto;
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: var(--spacing-unit);
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-list {
+      display: flex;
+      gap: var(--spacing-unit);
+      list-style: none;
+    }
+    .nav-list a {
+      font-weight: 600;
+      padding: 0.5rem;
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--color-white);
+    }
+    .hero {
+      background: var(--color-primary);
+      color: var(--color-white);
+      text-align: center;
+      padding: 4rem var(--spacing-unit);
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: var(--spacing-unit); }
+    .hero p { font-size: 1.125rem; margin-bottom: var(--spacing-unit); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--color-secondary);
+      color: var(--color-white);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--color-primary-dark); }
+    .services, .testimonials, .final-cta {
+      padding: 4rem var(--spacing-unit);
+      text-align: center;
+    }
+    .services h2, .testimonials h2, .final-cta h2 { margin-bottom: var(--spacing-unit); }
+    .service-grid {
+      display: grid;
+      gap: var(--spacing-unit);
+    }
+    .service-card {
+      background: var(--color-bg);
+      padding: var(--spacing-unit);
+      border-radius: var(--border-radius);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: var(--transition);
+    }
+    .service-card:hover, .service-card:focus-within { transform: translateY(-4px); }
+    .service-card h3 { margin-bottom: 0.5rem; }
+    .service-card p { margin-bottom: 0.5rem; }
+    .testimonials .carousel {
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .testimonial {
+      min-width: 100%;
+      padding: var(--spacing-unit);
+    }
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-radius: 50%;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .carousel-nav.prev { left: 1rem; }
+    .carousel-nav.next { right: 1rem; }
+    footer {
+      background: var(--color-bg-dark);
+      color: var(--color-white);
+      padding: var(--spacing-unit) 0;
+    }
+    .footer-grid {
+      display: grid;
+      gap: var(--spacing-unit);
+    }
+    .footer-grid > div h4, .footer-grid > div h3 { margin-bottom: 0.5rem; }
+    .footer-grid ul { list-style: none; }
+    .footer-grid a { color: var(--color-white); }
+    .social-icons a { margin-right: 0.5rem; }
+    @media (max-width: 1024px) {
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-list { display: none; }
+      .nav-toggle { display: block; }
+      .service-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+      .btn-primary { padding: 0.5rem 1rem; }
+    }
+    .nav-open .nav-list { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--color-bg-dark); padding: var(--spacing-unit); }
+    .nav-open .nav-list a { color: var(--color-white); }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header role="banner">
+    <div class="container">
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="index.html" aria-label="ScribeHub Home"><h1 style="margin:0;font-size:1.5rem;color:var(--color-white);">ScribeHub</h1></a>
+        <button class="nav-toggle" aria-controls="nav-panel" aria-expanded="false" aria-label="Open navigation menu"><i data-lucide="menu"></i></button>
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="nav-close" aria-label="Close navigation menu"><i data-lucide="x"></i></button>
+      </nav>
+    </div>
+    <div class="overlay" role="button" aria-label="Close navigation overlay" tabindex="0"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <h1 id="hero-heading">Elevate Your Brand Voice</h1>
+        <p>Professional content creation for healthcare, finance, and tech.</p>
+        <a href="https://calendly.com/scribehub/consultation" class="btn-primary" role="button" aria-label="Schedule a consultation"><i data-lucide="calendar"></i>Schedule a Consultation</a>
+      </div>
+    </section>
+
+    <section class="services" aria-labelledby="services-heading">
+      <div class="container">
+        <h2 id="services-heading">Our Services</h2>
+        <div class="service-grid">
+          <article class="service-card" tabindex="0">
+            <h3>Healthcare Content</h3>
+            <p>Patient education, medical blogs, and compliance documentation.</p>
+            <a href="services.html#healthcare" class="btn-primary" role="button"><i data-lucide="heart"></i>Learn More</a>
+          </article>
+          <article class="service-card" tabindex="0">
+            <h3>Financial Content</h3>
+            <p>Whitepapers, market analysis, and regulatory reporting.</p>
+            <a href="services.html#finance" class="btn-primary" role="button"><i data-lucide="dollar-sign"></i>Learn More</a>
+          </article>
+          <article class="service-card" tabindex="0">
+            <h3>Technology Content</h3>
+            <p>Tech blogs, product documentation, and developer guides.</p>
+            <a href="services.html#technology" class="btn-primary" role="button"><i data-lucide="cpu"></i>Learn More</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <h2 id="testimonials-heading">What Our Clients Say</h2>
+        <div class="carousel" aria-live="polite">
+          <button class="carousel-nav prev" type="button" aria-label="Previous testimonial"><i data-lucide="chevron-left"></i></button>
+          <div class="carousel-track">
+            <article class="testimonial" tabindex="0">
+              <blockquote>“Their patient education articles boosted page‑views by 45 % and improved user satisfaction.”</blockquote>
+              <p><strong>James Patel</strong>, Content Lead, HealthPulse</p>
+              <div class="stars" aria-label="5 out of 5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </article>
+            <article class="testimonial" tabindex="0">
+              <blockquote>“The whitepapers generated over 1,200 qualified leads for FinWise.”</blockquote>
+              <p><strong>Aisha Khan</strong>, Senior Writer, FinWise</p>
+              <div class="stars" aria-label="5 out of 5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </article>
+            <article class="testimonial" tabindex="0">
+              <blockquote>“Their content strategy increased our organic traffic by 60%.”</blockquote>
+              <p><strong>Mark Liu</strong>, Marketing Director, TechNova</p>
+              <div class="stars" aria-label="5 out of 5 stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </article>
+          </div>
+          <button class="carousel-nav next" type="button" aria-label="Next testimonial"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <h2 id="cta-heading">Ready to Transform Your Narrative?</h2>
+        <p>Partner with ScribeHub and watch your brand voice resonate.</p>
+        <a href="https://calendly.com/scribehub/consultation" class="btn-primary" role="button" aria-label="Request a quote"><i data-lucide="calendar"></i>Request a Quote</a>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>ScribeHub</h3>
+          <p>Crafting stories that drive results since 2015.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="tel:+1234567890"><i data-lucide="phone" aria-hidden="true"></i> +1 (234) 567‑890</a></p>
+          <p><a href="mailto:info@scribehub.com" target="_blank" rel="noopener noreferrer"><i data-lucide="mail" aria-hidden="true"></i> info@scribehub.com</a></p>
+        </div>
+        <div class="social-icons">
+          <h4>Follow Us</h4>
+          <a href="https://www.linkedin.com/company/scribehub" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+          <a href="https://twitter.com/scribehub" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          <a href="https://www.facebook.com/scribehub" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:var(--spacing-unit);font-size:0.875rem;">© 2024 ScribeHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.262.0"></script>
+  <script>
+    lucide.createIcons();
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const navClose = document.querySelector('.nav-close');
+    const overlay = document.querySelector('.overlay');
+    const navList = document.querySelector('.nav-list');
+
+    function openNav() {
+      document.body.classList.add('nav-open');
+      navToggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeNav() {
+      document.body.classList.remove('nav-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    navToggle.addEventListener('click', openNav);
+    navToggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openNav(); });
+    navClose.addEventListener('click', closeNav);
+    navClose.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') closeNav(); });
+    overlay.addEventListener('click', closeNav);
+    overlay.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') closeNav(); });
+
+    const track = document.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+    const prevButton = document.querySelector('.carousel-nav.prev');
+    const nextButton = document.querySelector('.carousel-nav.next');
+    let currentIndex = 0;
+    const slideWidth = slides[0].getBoundingClientRect().width;
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+    }
+
+    prevButton.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      updateCarousel();
+    });
+    nextButton.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateCarousel();
+    });
+
+    // Swipe support
+    let startX = 0;
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+    track.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].clientX - startX;
+      if (diff > 50) {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      } else if (diff < -50) {
+        currentIndex = (currentIndex + 1) % slides.length;
+      }
+      updateCarousel();
+    });
+
+    // Animate on scroll
+    const animateOnScroll = entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    };
+    const observer = new IntersectionObserver(animateOnScroll, { threshold: 0.1 });
+    document.querySelectorAll('.service-card, .testimonial').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
